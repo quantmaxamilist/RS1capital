@@ -1,0 +1,86 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AnnouncementBar from '../components/AnnouncementBar.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+const title = 'Myles Charles Bunyard | RS1 Capital';
+const description =
+  'Myles Charles Bunyard works on business acquisitions and operational turnaround through RS1 Capital, across the UK and Europe.';
+
+const SITE = 'https://www.rs1.uk';
+const url = `${SITE}/myles-charles-bunyard`;
+const profile = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  '@id': `${url}#profile`,
+  url,
+  name: title,
+  description,
+  mainEntity: {
+    '@type': 'Person',
+    '@id': `${url}#person`,
+    name: 'Myles Charles Bunyard',
+    url,
+    email: 'myles@rs1.uk',
+    sameAs: ['https://www.linkedin.com/in/myles-charles-bunyard-33816835/'],
+    worksFor: { '@id': `${SITE}/#organization` },
+  },
+};
+---
+
+<Layout title={title} description={description} schema={[profile]}>
+  <AnnouncementBar />
+  <Nav onHome={false} />
+
+  <main>
+    <section class="relative bg-black pt-40 lg:pt-48 pb-16 overflow-hidden" aria-labelledby="bio-heading">
+      <div class="max-w-3xl mx-auto px-6 lg:px-10">
+        <p class="eyebrow mb-5">RS1 Capital</p>
+        <h1 id="bio-heading" class="heading-display text-[clamp(2.5rem,6vw,4.5rem)] text-mist">
+          Myles Charles Bunyard
+        </h1>
+      </div>
+    </section>
+
+    <section class="bg-black pb-24 lg:pb-32">
+      <div class="max-w-3xl mx-auto px-6 lg:px-10 font-body text-base text-mist/75 leading-relaxed space-y-6">
+        <p>
+          Myles Charles Bunyard works on business acquisitions and operational turnaround through RS1 Capital. His
+          background spans corporate finance, international trade and the ownership and operation of businesses across
+          the UK and Europe. His sector experience includes manufacturing and engineering, aviation and automotive
+          supply chains, and footwear, fashion and retail. Companies House records his involvement with French Sole.
+        </p>
+        <p>
+          Through RS1 Capital, Myles focuses on acquisitions arising from owner succession, corporate divestments and
+          financial distress, including sales with a short decision timetable. His work looks at what the business
+          needs to continue trading through a change of ownership, including working capital, essential suppliers,
+          customer commitments and the handover of day-to-day operations.
+        </p>
+        <p>
+          Owners and advisers can start with an anonymised summary covering the sector, location, approximate size and
+          decision date. Read the
+          <a href="/businesses-we-buy" class="text-gold hover:underline">acquisition criteria</a>
+          or contact
+          <a href="mailto:myles@rs1.uk" class="text-gold hover:underline">myles@rs1.uk</a>.
+        </p>
+        <p class="pt-2">
+          <a
+            href="https://www.linkedin.com/in/myles-charles-bunyard-33816835/"
+            class="explore-link text-sm"
+            rel="noopener"
+            target="_blank">Myles Charles Bunyard on LinkedIn</a
+          >
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <Footer onHome={false} />
+</Layout>
+
+<style is:global>
+  :root {
+    --announcement-height: 40px;
+  }
+</style>
