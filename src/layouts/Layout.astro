@@ -4,22 +4,31 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  /** Extra structured data for this page (added after the Organization). */
+  schema?: Record<string, unknown>[];
 }
 
 const {
   title = 'RS1 Capital Limited | Specialist Investment, Lending & Advisory',
   description =
     'RS1 Capital Limited is a specialist investment, lending and advisory firm supporting businesses across the UK and Europe — providing capital, operational turnaround and strategic advice where speed, certainty and pragmatism matter.',
+  schema = [],
 } = Astro.props;
+
+// Preferred address: https://www.rs1.uk (rs1.uk redirects to it). No trailing slash except the homepage.
+const SITE = 'https://www.rs1.uk';
+const pagePath = Astro.url.pathname.replace(/\.html$/, '').replace(/\/+$/, '');
+const canonical = SITE + (pagePath === '' ? '/' : pagePath);
 
 const schemaLd = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
+  '@id': `${SITE}/#organization`,
   name: 'RS1 Capital Limited',
   description,
-  url: 'https://rs1.uk',
+  url: `${SITE}/`,
   email: 'info@rs1.uk',
-  logo: 'https://rs1.uk/logo.png',
+  logo: `${SITE}/logo.png`,
   address: [
     {
       '@type': 'PostalAddress',
@@ -51,6 +60,7 @@ const schemaLd = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -68,6 +78,7 @@ const schemaLd = {
       referrerpolicy="no-referrer"
     />
     <script type="application/ld+json" set:html={JSON.stringify(schemaLd)} />
+    {schema.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
   </head>
   <body class="bg-black text-mist antialiased">
     <slot />
