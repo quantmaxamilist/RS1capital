@@ -1,0 +1,69 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AnnouncementBar from '../components/AnnouncementBar.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+const title = 'Corporate Divestments and Carve-Outs | RS1 Capital';
+const description =
+  'Discuss a non-core subsidiary disposal or corporate carve-out with RS1 Capital. UK and European opportunities, including time-critical processes.';
+---
+
+<Layout title={title} description={description}>
+  <AnnouncementBar />
+  <Nav onHome={false} />
+
+  <main>
+    <section class="relative bg-black pt-40 lg:pt-48 pb-16 overflow-hidden" aria-labelledby="divest-heading">
+      <div class="max-w-3xl mx-auto px-6 lg:px-10">
+        <p class="eyebrow mb-5">Acquisitions</p>
+        <h1 id="divest-heading" class="heading-display text-[clamp(2.5rem,6vw,4.5rem)] text-mist mb-8">
+          Corporate divestments and carve-outs
+        </h1>
+        <p class="font-body text-lg text-mist/75 leading-relaxed">
+          Selling a subsidiary often means separating a functioning business from the people, systems and commercial
+          arrangements it shares with its parent. RS1 Capital welcomes confidential introductions from corporate groups
+          and their advisers considering a sale of a non-core subsidiary or an operating division.
+        </p>
+      </div>
+    </section>
+
+    <section class="bg-black pb-24 lg:pb-32">
+      <div class="max-w-3xl mx-auto px-6 lg:px-10 font-body text-base text-mist/75 leading-relaxed space-y-10">
+        <div class="space-y-4">
+          <h2 class="heading-display text-2xl text-mist">What to establish before approaching a buyer</h2>
+          <p>
+            Define which sites, staff, contracts and assets are expected to move. Identify any group services that the
+            business will still need on the first trading day after completion. For each item, confirm who provides it,
+            when it can be replaced and whether an interim arrangement is available. Finance, IT, insurance, purchasing
+            and the use of group brands often need different timetables.
+          </p>
+          <p>
+            Working capital deserves a separate discussion. The choice of which receivables, payables and stock transfer
+            affects what the business needs in the first few trading weeks. A weekly cash forecast can help both sides
+            see how payroll, critical suppliers and collections interact around completion.
+          </p>
+        </div>
+        <div class="space-y-4">
+          <h2 class="heading-display text-2xl text-mist">Discuss a disposal in confidence</h2>
+          <p>
+            Please include the sector, geography, indicative scale, scope of the operation and the expected timetable.
+            An anonymised summary is suitable for the first conversation. Contact
+            <a href="mailto:myles@rs1.uk" class="text-gold hover:underline">myles@rs1.uk</a>
+            or see
+            <a href="/businesses-we-buy" class="text-gold hover:underline">Businesses We Buy</a>
+            for the situations RS1 Capital considers.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer onHome={false} />
+</Layout>
+
+<style is:global>
+  :root {
+    --announcement-height: 40px;
+  }
+</style>
